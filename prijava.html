@@ -1,77 +1,100 @@
-﻿<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8" />
-        <title>IPI kursevi</title>
-        <link rel="stylesheet" type="text/css" href="css/tekst.css">
-        <link rel="stylesheet" type="text/css" href="css/oblikovanje.css">
-        <link rel="stylesheet" type="text/css" href="css/pozicioniranje.css">
-        <link rel="stylesheet" type="text/css" href="css/obrasci.css">
-    </head>
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava - IPI Akademija</title>
 
-    <body>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico">
+</head>
 
-        <header class="zaglavlje">
-            <img src="slike/logo-ipi.png" alt="IPI kursevi" />
+<body>
 
-            <p>
-                IPI akademija više od pet godina održava stručne kurseve iz područja informacijskih i komunikacijskih tehnologija (ICT).
-            </p>
-        </header>
-        
-        <div class="glavno">
-        <div class="lijevi">
-            <nav class="navigacija">
-                <a href="index.html">Početna</a>
-                <a href="srce.html">O IPI-ju</a>
-                <a href="tecajevi.html">Kursevi</a>
-                <a href="raspored.html">Raspored</a>
-                <a href="prijava.html" class="selected">Prijava</a>
-            </nav>
+    <header>
+	<a href="pocetna.html" class="logo">
+		<img src="slike/logo-ipi.png" alt="IPI Akademija">
+	</a>
+
+	<div class="social">
+		<a href="https://www.instagram.com/ipi_akademija/?hl=hr" class="social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+		</a>
+		<a href="https://www.facebook.com/ipiakademija/" class="social-link" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+		</a>
+		<a href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQEtZBWzraLgEgAAAaJ8Q6o4PcZYDw4PdFLFmjvOIZFfHy1TYUp3_6w3VXfnwRNlg5goWIfkH0WmbNtyHJLQkZGKgfHTw4X_KTX2VqaUvGl71xTvSpQArbsIFmJpCc8rwZXBdhQ=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fipiakademija%2F" class="social-link" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9h3.2v10.5H4.5zM6.1 3.8a1.85 1.85 0 110 3.7 1.85 1.85 0 010-3.7zM9.8 9h3.1v1.4c.5-.8 1.6-1.7 3.3-1.7 3.4 0 4 2.2 4 5.1v5.7H17v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.1H9.8z"/></svg>
+		</a>
+		<a href="https://www.youtube.com/channel/UCK0FwOGEVWpRoYuXt038edw" class="social-link" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8zM10 15V9l5.2 3z"/></svg>
+		</a>
+	</div>
+	<nav>
+		<input type="checkbox" id="menu-toggle" class="menu-toggle">
+		<label for="menu-toggle" class="menu-icon">☰ Meni</label>
+		<ul>
+			<li><a href="pocetna.html">Početna</a></li>
+			<li><a href="index.html">O kursevima</a></li>
+			<li><a href="popis.html">Popis kurseva</a></li>
+			<li><a href="raspored.html">Raspored kurseva</a></li>
+			<li class="dropdown">
+				<a href="StudentFunZone.html">Student Fun Zone</a>
+				<ul class="submenu">
+					<li><a href="StudentFunZone.html?app=Bingo/index.html">Bingo</a></li>
+					<li><a href="StudentFunZone.html?app=Kviz/kviz_index.html">Kviz</a></li>
+					<li><a href="StudentFunZone.html?app=whiteboard/index.html">Whiteboard</a></li>
+					<li><a href="StudentFunZone.html?app=visionboard/index.html">Visionboard</a></li>
+					<li><a href="StudentFunZone.html?app=kanban/index1.html">Kanban</a></li>
+					<li><a href="StudentFunZone.html?app=akvarijum/index.html">Akvarijum</a></li>
+				</ul>
+			</li>
+			<li><a href="prijava.html" class="active">Prijava</a></li>
+			<li><a href="kontakt.html">Kontakt</a></li>
+		</ul>
+	</nav>
+</header>
+
+    <article>
+
+        <h2>Prijavite se na IPI kurseve</h2>
+
+        <p>
+            Želite unaprijediti svoje znanje i steći nove vještine?
+            Prijavite se na neki od kurseva koje nudi IPI Akademija.
+        </p>
+
+        <div class="login-layout">
+            <form id="prijavaForma" method="post" action="" novalidate>
+
+                <fieldset>
+                    <legend>Podaci za prijavu</legend>
+
+                    <p class="form-message" id="prijavaPoruka" role="alert" hidden></p>
+
+                    <label for="username">Korisničko ime:</label>
+                    <input type="text" id="username" name="username" autocomplete="username">
+
+                    <label for="password">Lozinka:</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password">
+
+                    <button type="submit">Prijavite se</button>
+                </fieldset>
+            </form>
+
+            <figure class="login-photo">
+                <img src="slike/diplomci-promocija.jpg" alt="Promocija diplomaca IPI Akademije">
+                <figcaption>Pridružite se generacijama polaznika i diplomaca IPI Akademije.</figcaption>
+            </figure>
         </div>
 
-        <div class="srednji">
-            
-            <article class="clanak">
-                <h2>Prijavite se na IPI kurseve</h2>
+    </article>
 
-                <p>Prijava putem elektronskog identiteta u sistemu AAI@EduHr</p>
+    <footer>
+        &copy; Internacionalna poslovno-informaciona akademija Tuzla
+    </footer>
 
-                <form method="post" action="">
-                    <label for="username">Korisničko ime</label>
-                    <input type="text" id="username" name="username" />
+    <script src="js/prijava.js"></script>
 
-                    <label for="password">Lozinka</label>
-                    <input type="password" id="password" name="password" />
-                    <button>Prijavite se</button>
-                </form>
-
-            </article>
-
-        </div>
-
-            <div class="desni">
-            <div class="kontakt">
-                <h3>Kontakt</h3>
-
-                <p class="telefon"><strong>telefon:</strong> +387 35 258 454 </p>
-                <p class="email"><strong>e-mail:</strong> <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
-                <p class="radno-vrijeme"><strong>radno vrijeme:</strong> radnim danom od 8:00 do 16:00</p>
-            </div>
-
-            <a class="rss" href="https://ipi-akademija.ba/kontakt">RSS kanal IPI akademija</a>
-        </div>
-        </div>
-
-        <footer class="podnozje">
-            <a href="#">IPI</a>
-            <a href="#">ECDL ispitni centar</a>
-            <a href="#">EUCIP ispitni centar</a>
-            <a href="#">Linux akademija</a>
-            <a href="#">Microsoftova IT akademija</a>
-            <a href="#">Ciscova akademija</a>
-            <a href="#">SAS kursevi</a>
-        </footer>
-
-    </body>
+</body>
 </html>
