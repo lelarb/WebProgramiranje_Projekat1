@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moj akvarijum</title>
+<link rel="stylesheet" href="../css/apps.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app app-akvarijum">
+<main class="aquarium-app">
+  <header class="app-header">
+    <span class="app-icon">🐠</span>
+    <div>
+      <span class="app-eyebrow">Student Fun Zone</span>
+      <h1>Moj akvarijum</h1>
+      <p>Kreiraj, uređuj i brini o svom podvodnom svijetu.</p>
+    </div>
+  </header>
+
+  <section class="top-tools toolbar">
+    <label class="tool-control">Boja vode <input type="color" id="waterColor" value="#39b8d4"></label>
+    <label class="tool-control light-control">Osvjetljenje <input type="range" id="lightLevel" min="25" max="100" value="90"><b id="lightValue">90%</b></label>
+    <button class="btn-secondary" id="lightToggle" type="button">☀ Ugasi svjetlo</button>
+    <span class="tool-hint">Prevuci ribice i ukrase mišem da ih premjestiš.</span>
+  </section>
+
+  <section class="workspace">
+    <aside class="inventory panel">
+      <div class="tabs">
+        <button class="tab active" id="fishTab" type="button">🐠 Ribice</button>
+        <button class="tab" id="decorTab" type="button">🌿 Dekoracije</button>
+      </div>
+      <p class="hint" id="inventoryHint">Odaberi ribicu i dodaj je u akvarijum.</p>
+      <div class="inventory-list" id="inventoryList"></div>
+      <p class="inventory-tip">Klikni na karticu za dodavanje. U akvarijumu možeš prevlačiti elemente i ukloniti ih klikom na ×.</p>
+    </aside>
+
+    <section class="tank-column">
+      <div class="tank" id="tank">
+        <div class="water-overlay" id="waterOverlay"></div>
+        <div class="water-texture"></div>
+        <div class="zone-label surface-label">POVRŠINA</div>
+        <div class="zone-label middle-label">SREDINA</div>
+        <div class="zone-label bottom-label">DNO</div>
+        <div class="zone-line line-one"></div><div class="zone-line line-two"></div>
+        <div class="bubbles" id="bubbles"></div>
+        <div class="tank-items" id="tankItems"></div>
+        <div class="tank-empty" id="tankEmpty"><span>🐚</span><strong>Ovdje počinje tvoj podvodni svijet</strong><small>Dodaj ribice i dekoracije s lijeve strane.</small></div>
+        <div class="sand"></div>
+        <div class="light-shade" id="lightShade"></div>
+      </div>
+      <div class="tank-footer"><span id="tankSummary">Ribice: 0 · Dekoracije: 0</span><span id="tankMessage">Akvarijum čeka svoje prve stanovnike.</span></div>
+      <div class="export-actions">
+        <button class="btn-danger" id="resetTank" type="button">Isprazni akvarijum</button>
+        <div class="button-group">
+          <button id="savePng" type="button">Snimi kao PNG</button>
+          <button class="btn-secondary" id="savePdf" type="button">Snimi kao PDF</button>
+          <button class="btn-secondary" id="emailOpen" type="button">✉ Pošalji mailom</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="status panel">
+      <h2>Trenutno stanje</h2>
+      <section class="status-block">
+        <div class="stat-heading"><span> Čistoća vode</span><b id="cleanValue">100%</b></div>
+        <div class="meter"><span id="cleanMeter"></span></div><small id="cleanText">Voda je bistra.</small>
+      </section>
+      <section class="status-block two-stats">
+        <div><span> Broj ribica</span><b id="fishCount">0</b></div>
+        <div><span> Raspoloženje</span><b id="moodLabel">Sretne</b></div>
+      </section>
+      <section class="status-block">
+        <h3>Hrana za ribice</h3><p>Izaberi jednu od tri vrste hrane.</p>
+        <div class="food-options" id="foodOptions">
+          <button class="food-option selected" data-food="flakes" type="button" title="Riblje pahuljice"><img class="food-art" src="assets/hrana-pahuljice.svg" alt=""><b>Pahuljice</b></button>
+          <button class="food-option" data-food="shrimp" type="button" title="Sušeni račići"><img class="food-art" src="assets/hrana-racici.svg" alt=""><b>Račići</b></button>
+          <button class="food-option" data-food="plant" type="button" title="Biljna hrana"><img class="food-art" src="assets/hrana-biljna.svg" alt=""><b>Biljna</b></button>
+        </div>
+        <button class="feed-button" id="feedFish" type="button">Nahrani ribice</button><small id="feedStatus">Ribice čekaju svoj obrok.</small>
+      </section>
+      <section class="status-block">
+        <h3>Održavanje</h3><p>Osvježi vodu i ukloni nečistoće.</p>
+        <button class="clean-button btn-secondary" id="cleanTank" type="button">✧ Očisti akvarijum</button>
+      </section>
+      <section class="mood-note"><span id="moodFace">😊</span><div><b id="moodText">Ribice uživaju u svom domu.</b><small id="storageStatus">Stanje se automatski čuva.</small></div></section>
+    </aside>
+  </section>
+</main>
+
+<div class="modal" id="emailModal" aria-hidden="true"><div class="modal-content" role="dialog" aria-modal="true">
+  <h2>Pošalji akvarijum mailom</h2><p>Unesi e-mail adresu primaoca.</p><label for="recipientEmail">E-mail adresa</label>
+  <input type="email" id="recipientEmail" placeholder="ime@primjer.com" required>
+  <div class="modal-actions"><button class="btn-secondary" id="emailCancel" type="button">Poništi</button><button id="sendEmail" type="button">Pošalji</button></div>
+  <small>Otvara se tvoja e-mail aplikacija. Datoteka se ne prilaže automatski.</small>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body></html>
