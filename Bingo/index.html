@@ -1,81 +1,132 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-		<link rel="stylesheet" href="style.css">
-        <title>Bingo</title>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    </head>
-    <body>
+<html lang="bs">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Bingo</title>
+	<link rel="stylesheet" href="../css/apps.css">
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="app app-bingo">
+
+	<header class="app-header">
+		<span class="app-icon">🎲</span>
+		<div>
+			<span class="app-eyebrow">Student Fun Zone</span>
+			<h1>Bingo – upoznaj kolege</h1>
+			<p>Pronađi osobu koja odgovara opisu i klikni na polje da ga označiš.</p>
+		</div>
+	</header>
+
+	<div class="toolbar">
+		<span class="rules">Skupi 5 potpisa zaredom – <strong>BINGO!</strong> Svaka osoba može staviti inicijale najviše dva puta.</span>
+		<span class="spacer"></span>
+		<button type="button" class="btn-danger" onclick="resetBingo()">Poništi oznake</button>
+		<button type="button" onclick="generatePDF()">Preuzmi kao PDF</button>
+	</div>
+
 	<div class="content" id="contentToConvert">
-        <h1>BINGO</h1>
-        
-		<table style="border:1px; border-spacing:30px">
-		<tr>
-		<td> Putovao je van zemlje. </td>
-		<td>Letio je avionom.</td>
-		<td> Ima vise od troje brace i sestara </td>
-		<td> Ima pet kucnih ljubimaca </td>
-		<td>Voli jesti kisele krastavce </td>
-		</tr>
-		
-		<tr>
-		<td> Igra kosarku </td>
-		<td>Voli Disney-eve crtane filmove </td>
-		<td> Voli crtati</td>
-		<td> Voli HTML</td>
-		<td>Zna roniti </td>
-		</tr>
-		
-		<tr>
-		<td> Omiljena boja je narandzasta </td>
-		<td>Ne voli plazu </td>
-		<td> SLOBODAN PROSTOR </td>
-		<td> Dobar je u matematici</td>
-		<td>Nema kucne ljubimce</td>
-		</tr>
-		
-		<tr>
-		<td> Ne voli cokoladu</td>
-		<td>Boji se pauka </td>
-		<td> Voli peci kolacice </td>
-		<td> Svira instrument</td>
-		<td>Alergican je na macke ili pse</td>
-		</tr>
-		
-		<tr>
-		<td>Slavi rodjendan u oktobru</td>
-		<td>Voli jesti sir</td>
-		<td> Igra online igre</td>
-		<td> Ne voli pizzu </td>
-		<td>Voli pjevati </td>
-		</tr>
-		
+		<div class="bingo-banner" id="bingoBanner" hidden>🎉 BINGO! 🎉</div>
+		<table class="bingo-card" id="bingoCard">
+			<thead>
+				<tr><th>B</th><th>I</th><th>N</th><th>G</th><th>O</th></tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td>Putovao je van zemlje.</td>
+				<td>Letio je avionom.</td>
+				<td>Ima vise od troje brace i sestara</td>
+				<td>Ima pet kucnih ljubimaca</td>
+				<td>Voli jesti kisele krastavce</td>
+			</tr>
+			<tr>
+				<td>Igra kosarku</td>
+				<td>Voli Disney-eve crtane filmove</td>
+				<td>Voli crtati</td>
+				<td>Voli HTML</td>
+				<td>Zna roniti</td>
+			</tr>
+			<tr>
+				<td>Omiljena boja je narandzasta</td>
+				<td>Ne voli plazu</td>
+				<td class="free marked">⭐<br>Slobodan prostor</td>
+				<td>Dobar je u matematici</td>
+				<td>Nema kucne ljubimce</td>
+			</tr>
+			<tr>
+				<td>Ne voli cokoladu</td>
+				<td>Boji se pauka</td>
+				<td>Voli peci kolacice</td>
+				<td>Svira instrument</td>
+				<td>Alergican je na macke ili pse</td>
+			</tr>
+			<tr>
+				<td>Slavi rodjendan u oktobru</td>
+				<td>Voli jesti sir</td>
+				<td>Igra online igre</td>
+				<td>Ne voli pizzu</td>
+				<td>Voli pjevati</td>
+			</tr>
+			</tbody>
 		</table>
-		<br>
-		
-		<p>Skupi 5 potpisa zaredom - BINGO!</p>
-        <p>Svaka osoba moze staviti inicijale na vas papir samo dva puta.</p>
-		
-        <button onclick="generatePDF()">Preuzmi kao PDF</button>
-			
-        </div>
-		
-		<script>
-			function generatePDF() {
-			const element = document.getElementById('contentToConvert'); // Obuhvata element za konvert
+	</div>
+
+	<script>
+		const cells = Array.from(document.querySelectorAll("#bingoCard tbody td"));
+		const banner = document.getElementById("bingoBanner");
+
+		// Klik na polje označava / odznačava polje
+		cells.forEach(cell => {
+			if (cell.classList.contains("free")) return;
+			cell.addEventListener("click", () => {
+				cell.classList.toggle("marked");
+				checkBingo();
+			});
+		});
+
+		// Provjera da li je popunjen red, kolona ili dijagonala
+		function checkBingo() {
+			const m = cells.map(c => c.classList.contains("marked"));
+			const lines = [];
+			for (let i = 0; i < 5; i++) {
+				lines.push([0, 1, 2, 3, 4].map(j => i * 5 + j)); // redovi
+				lines.push([0, 1, 2, 3, 4].map(j => j * 5 + i)); // kolone
+			}
+			lines.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]); // dijagonale
+
+			cells.forEach(c => c.classList.remove("win"));
+			let bingo = false;
+			lines.forEach(line => {
+				if (line.every(i => m[i])) {
+					bingo = true;
+					line.forEach(i => cells[i].classList.add("win"));
+				}
+			});
+			banner.hidden = !bingo;
+		}
+
+		function resetBingo() {
+			cells.forEach(c => {
+				if (!c.classList.contains("free")) c.classList.remove("marked");
+			});
+			checkBingo();
+		}
+
+		function generatePDF() {
+			const element = document.getElementById("contentToConvert");
 
 			const options = {
-				margin: 1,
-				filename: 'Bingo.pdf',
-				image: { type: 'jpeg', quality: 0.98 },
+				margin: 0.5,
+				filename: "Bingo.pdf",
+				image: { type: "jpeg", quality: 0.98 },
 				html2canvas: { scale: 2 },
-				jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+				jsPDF: { unit: "in", format: "letter", orientation: "landscape" }
 			};
 
-			// Koristi html2pdf biblioteku da generira i snimi PDF file
+			// html2pdf biblioteka generira i snima PDF
 			html2pdf().set(options).from(element).save();
 		}
-		</script>
-    </body>
+	</script>
+</body>
 </html>

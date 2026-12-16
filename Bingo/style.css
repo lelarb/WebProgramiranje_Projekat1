@@ -1,38 +1,99 @@
-table, th, td {
- border: 1px solid black;
-  border-collapse: collapse;
-  align-items: center;
-}
+/* Bingo – posebni stilovi (osnova je u ../css/apps.css) */
 
-th, td {
-  padding: 15px;
+.rules {
+    font-size: 14px;
+    color: var(--muted);
 }
-
-button {
-  border: none;
-  color: white;
-  padding: 10px 22px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  margin: 4px 2px;
-  cursor: pointer;
-  border-radius: 10px;
-  margin-left: 40%;
-}
-
-h1
-{
-	text-align: center;
-}
-
-button {background-color: black;}
 
 .content {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-			align-items: center;
-        } 
+    position: relative;
+    padding: 12px 8px;
+    background: var(--accent-soft);
+    border-radius: var(--radius-sm);
+}
+
+.bingo-card {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 8px;
+    table-layout: fixed;
+}
+
+.bingo-card th {
+    padding: 8px 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    border-radius: var(--radius-sm);
+}
+
+.bingo-card td {
+    height: 96px;
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue-800);
+    background: #fff;
+    border: 1px solid var(--accent-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s, transform .1s;
+}
+
+.bingo-card td:hover {
+    background: var(--accent-soft);
+}
+
+.bingo-card td.marked {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.bingo-card td.free {
+    cursor: default;
+    color: var(--accent-dark);
+}
+
+.bingo-card td.win {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.bingo-banner {
+    margin: 0 auto 6px;
+    max-width: 860px;
+    padding: 10px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-light);
+    border-radius: var(--radius-sm);
+    animation: pop .3s ease-out;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes pop {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .bingo-card td {
+        height: 70px;
+        font-size: 11px;
+        padding: 4px;
+    }
+}
