@@ -1,191 +1,603 @@
-html
-{
+
+:root {
+    --blue-50:  #F4F8FB;
+    --blue-100: #E3ECF4;
+    --blue-200: #C8DAE8;
+    --blue-300: #A2C0DA;
+    --blue-400: #7EA8CA;
+    --blue-500: #4682B4;
+    --blue-600: #386890;
+    --blue-700: #2A4E6C;
+    --blue-800: #1C3448;
+    --blue-900: #0E1A24;
+
+    --gold: #C08A2E;
+    --gold-soft: #F7EEDC;
+    --teal: #2F8579;
+    --teal-soft: #E0F0ED;
+    --plum: #6E5A96;
+    --plum-soft: #ECE7F4;
+
+    --text: #1C3448;
+    --muted: #586C82;
+    --danger: #B23A48;
+
+
+    --app-bingo: #E8955A;
+    --app-kviz: #9B7FCB;
+    --app-whiteboard: #5F95C8;
+    --app-visionboard: #B88A5E;
+    --app-kanban: #5FAF94;
+    --app-akvarijum: #3FA9C1;
+
+    --radius: 4px;
+    --radius-sm: 3px;
+    --shadow: 0 6px 20px rgba(28, 52, 72, .08);
+    --page: 1180px;
     
-    background: #7b7775;
+    --gutter: max(20px, calc((100% - var(--page)) / 2));
 }
 
-body
-{
-    font-size:12px;
-    font-family: Verdana, Arial, sans-serif;
-    color:#484645;
-    margin:0;
-    line-height:1.6;
+* {
+    box-sizing: border-box;
 }
 
-header img
-{
-    margin: 10px 0 10px 30px;
+html {
+    background: var(--blue-100);
 }
 
-header, article
-{
-    width:80%;
-    margin: 0px auto;
-    background-color: white;
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Verdana, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--blue-100);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-nav
-{
-    background-color: #c30f10;
-    padding: 5px 0; 
+/* ---------- Zaglavlje: logo i društvene mreže ---------- */
+
+header {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-top: 4px solid var(--gold);
 }
 
-nav a, nav a:hover, nav a:visited, nav a:active
-
-{
-    color:white;
-    padding:10px 20px;
-    display:inline-block;
-    text-transform:uppercase;
+header .logo {
+    display: inline-block;
+    padding: 14px 0 12px var(--gutter);
 }
 
-nav a
-{
-    
-    text-decoration: none;
+header .logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 70px;
 }
 
-nav a:hover
-{
-    
-    text-decoration: underline;
+.social {
+    display: flex;
+    gap: 8px;
+    padding-right: var(--gutter);
 }
 
-nav ul
-{
+.social-link {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--blue-700);
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-sm);
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.social-link:hover {
+    color: #fff;
+    background: var(--blue-700);
+    border-color: var(--blue-700);
+}
+
+nav {
+    flex: 0 0 100%;
+    background: var(--blue-800);
+    padding: 0 var(--gutter);
+}
+
+nav ul {
     list-style: none;
-    margin:0;
+    margin: 0;
+    padding: 0;
 }
 
-nav ul li
-{
-    
-    display:inline-block;
+nav > ul {
+    display: flex;
+    flex-wrap: wrap;
 }
 
-a, a:hover, a:visited, a:active
-{
-    color: #c30f10;
-    font-weight:bold;
+nav li {
+    position: relative;
 }
 
-h2, h3
-{
-    color: #c30f10;
+nav a,
+nav a:visited {
+    display: block;
+    padding: 15px 18px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: background .2s, border-color .2s;
 }
 
-article
-{
-    padding :20px 40px;
-    box-sizing: border-box;
-    
-    border-bottom: 2px solid #c00000;
-    min-height:600px;
+nav a:hover,
+nav li:hover > a {
+    background: var(--blue-700);
+    color: #fff;
 }
 
-article img
-{
-    float:right;
-    margin-right:15px;
-    margin-bottom:15px;
+nav a.active {
+    border-bottom-color: var(--gold);
+    background: rgba(255, 255, 255, .06);
 }
 
-footer
-{
-    padding-top: 15px;
-    min-height: 30px;
-    background: #7b7775;
-    color:white;
-    text-align:center;
+/* Padajući meni Student Fun Zone */
+
+.dropdown > a::after {
+    content: "▾";
+    margin-left: 6px;
+    font-size: 11px;
 }
 
-table
-{
+nav .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    padding: 6px;
+    background: #fff;
+    border-top: 3px solid var(--gold);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 14px 30px rgba(14, 26, 36, .18);
+    z-index: 100;
+}
+
+nav li:hover .submenu,
+nav li:focus-within .submenu {
+    display: block;
+}
+
+nav .submenu a,
+nav .submenu a:visited {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+}
+
+
+nav .submenu a:hover {
+    background: var(--blue-100);
+    color: var(--blue-800);
+}
+
+.menu-toggle,
+.menu-icon {
+    display: none;
+}
+
+/* ---------- Sadržaj ---------- */
+
+article {
+    flex: 1;
+    width: min(var(--page), calc(100% - 32px));
+    margin: 32px auto;
+    padding: 36px 44px 44px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+article.wide {
+    width: min(1400px, calc(100% - 32px));
+}
+
+article::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+h1, h2, h3 {
+    color: var(--blue-700);
+    line-height: 1.25;
+}
+
+article h2 {
+    position: relative;
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    font-size: 28px;
+}
+
+article h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 56px;
+    height: 3px;
+    background: var(--gold);
+}
+
+h3 {
+    font-size: 18px;
+    margin: 26px 0 10px;
+}
+
+.lead {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 760px;
+}
+
+a,
+a:visited {
+    color: var(--blue-600);
+    font-weight: 600;
+    text-decoration-color: var(--blue-300);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--blue-500);
+    text-decoration-color: var(--blue-500);
+}
+
+article img {
+    float: right;
+    max-width: 40%;
+    height: auto;
+    margin: 0 0 20px 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+article ul,
+article ol {
+    padding-left: 22px;
+}
+
+article li {
+    margin: 4px 0;
+}
+
+article li::marker {
+    color: var(--blue-500);
+    font-weight: 700;
+}
+
+code {
+    padding: 1px 5px;
+    font-size: 13px;
+    background: var(--blue-100);
+    border-radius: 2px;
+}
+
+
+/* ---------- Tabela (raspored) ---------- */
+
+.table-wrap {
+    clear: both;
+    margin-top: 16px;
+    overflow-x: auto;
+    border: 1px solid var(--blue-200);
+}
+
+table {
+    width: 100%;
     border-collapse: collapse;
+    font-size: 15px;
 }
 
-td, th
-{
-    font-size:12px;
-    border: solid 1px #6d6c6c;
-    padding:5px 3px;
+th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--blue-200);
 }
 
-th
-{
-    color:#6d6c6c;
-    background-color: #f7dcdc;
-    height:30px;
+th {
+    position: sticky;
+    top: 0;
+    background: var(--blue-800);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
 }
 
-td:nth-child(4)
-{
-    text-align: right;
-    padding-right: 5px;
+tbody tr:nth-child(even) td {
+    background: var(--blue-50);
 }
 
-tr:nth-child(odd)
-{
-    background-color: #e8e8e8;
+tbody tr:last-child td {
+    border-bottom: 0;
 }
 
-iframe
-{
-    margin-top:20px;
+tbody tr:hover td {
+    background: var(--gold-soft);
 }
 
-fieldset
-{
-    width:50%;
-    margin-bottom:15px;
-    background-color:#f0f0f0;
+.schedule td:first-child {
+    font-weight: 600;
+    color: var(--blue-800);
 }
 
-fieldset legend
-{
-    color: #c30f10;
-    font-weight:bold;
+.code {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--blue-700);
+    background: var(--blue-100);
+    border: 1px solid var(--blue-200);
+    border-radius: 2px;
 }
 
-label
-{
-    display:inline-block;
-    width:30%;
+/* ---------- Forme ---------- */
+
+form {
+    clear: both;
 }
 
-input[type=radio] + label, input[type=checkbox] + label
-{
-    width:auto;
+fieldset {
+    max-width: 520px;
+    margin: 0 0 16px;
+    padding: 22px 24px 24px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    border-top: 3px solid var(--blue-600);
+    border-radius: var(--radius-sm);
 }
 
-select, input[type=text], input[type=email], textarea
-{
-    box-sizing: border-box;
-    width:60%;
-    margin-bottom: 5px;
+fieldset legend {
+    padding: 0 8px;
+    color: var(--blue-700);
+    font-weight: 700;
 }
 
-input[type=checkbox]
-{
-    margin-left:30%;
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue-800);
 }
 
-button
-{
-    background-color: #c30f10;
-    color:white;
-    font-weight:bold;
-    border:none;
-    padding:10px 30px;
-    border-radius:5px;
-    
+input[type=text],
+input[type=email],
+input[type=password],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--blue-300);
+    border-radius: 2px;
+    transition: border-color .2s, box-shadow .2s;
 }
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(70, 130, 180, .2);
+}
+
+input.invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(178, 58, 72, .15);
+}
+
+/* Poruke forme (greška / upozorenje / info / uspjeh) */
+.form-message {
+    margin: 4px 0 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-left: 4px solid var(--blue-500);
+    background: var(--blue-100);
+    color: var(--blue-800);
+}
+
+.form-message.error   { border-color: var(--danger); background: #FBECEE; color: #7D2531; }
+.form-message.warning { border-color: var(--gold);   background: var(--gold-soft); color: #6B4C16; }
+.form-message.success { border-color: var(--teal);   background: var(--teal-soft); color: #1D5A51; }
+.form-message.info    { border-color: var(--blue-500); }
+
+/* ---------- Buttoni ---------- */
+
+button,
+.btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 11px 24px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--blue-600);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--blue-700);
+    color: #fff;
+}
+
+.btn-light,
+.btn-light:visited {
+    background: #fff;
+    color: var(--blue-800);
+}
+
+.btn-light:hover {
+    background: var(--blue-100);
+    color: var(--blue-800);
+}
+
+.btn-gold,
+.btn-gold:visited {
+    background: var(--gold);
+    color: #fff;
+}
+
+.btn-gold:hover {
+    background: #A5751F;
+}
+
+/* ---------- Početna ---------- */
+
+.hero {
+    margin: -36px -44px 32px;
+    padding: 64px 44px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    /* tamni overlay preko fotografije zgrade da tekst ostane čitljiv */
+    background:
+        linear-gradient(100deg, rgba(14, 26, 36, .9) 0%, rgba(28, 52, 72, .78) 45%, rgba(28, 52, 72, .35) 100%),
+        url("../slike/zgrada-ipi.jpg") center 40% / cover no-repeat;
+    color: #fff;
+}
+
+.hero h1 {
+    max-width: 640px;
+    margin: 0 0 12px;
+    font-size: 36px;
+    color: #fff;
+}
+
+.hero p {
+    max-width: 620px;
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--blue-100);
+}
+
+.hero .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #E9C987;
+}
+
+.hero .btn {
+    margin-right: 10px;
+}
+
+.hero .btn:not(.btn-light) {
+    background: var(--gold);
+}
+
+.hero .btn:not(.btn-light):hover {
+    background: #A5751F;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card,
+.feature-card:visited {
+    --c: var(--blue-500);
+    --c-soft: var(--blue-100);
+    display: block;
+    padding: 24px;
+    color: var(--text);
+    font-weight: 400;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--blue-200);
+    border-top: 4px solid var(--c);
+    border-radius: var(--radius);
+    transition: box-shadow .2s, transform .2s;
+}
+
+.feature-card:hover {
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.feature-card.card-blue { --c: var(--blue-500); --c-soft: var(--blue-100); }
+.feature-card.card-gold { --c: var(--gold);     --c-soft: var(--gold-soft); }
+.feature-card.card-teal { --c: var(--teal);     --c-soft: var(--teal-soft); }
+
+.feature-card .icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    color: var(--c);
+    background: var(--c-soft);
+    border-radius: var(--radius-sm);
+}
+
+.feature-card .icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.feature-card h3 {
+    margin: 0 0 6px;
+}
+
+.feature-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ---------- Kontakt ---------- */
 
 .kontakt-container {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.2fr;
-    gap: 25px;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 28px;
     align-items: start;
 }
 
@@ -193,67 +605,321 @@ button
     min-width: 0;
 }
 
+.kontakt-info,
+.kontakt-osoblje {
+    padding: 20px 22px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+}
+
+.kontakt-container h3:first-child {
+    margin-top: 0;
+}
+
 .kontakt-forma fieldset {
-    width: 100%;
-    box-sizing: border-box;
+    max-width: none;
 }
 
-.kontakt-forma label {
-    width: 100%;
+/* ---------- Prijava ---------- */
+
+.login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.login-layout fieldset {
+    max-width: none;
+}
+
+.login-photo {
+    margin: 0;
+}
+
+.login-photo img {
+    float: none;
     display: block;
-}
-
-.kontakt-forma input,
-.kontakt-forma textarea {
     width: 100%;
-    box-sizing: border-box;
+    max-width: none;
+    margin: 0;
+}
+
+.login-photo figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.demo-note {
+    padding: 10px 14px;
+    font-size: 14px;
+    background: var(--gold-soft);
+    border-left: 4px solid var(--gold);
+}
+
+.demo-note summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.demo-note ul {
+    margin: 6px 0 0;
+}
+
+/* ---------- Student Fun Zone ---------- */
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.app-card,
+.app-card:visited {
+    --accent: var(--blue-500);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px;
+    color: var(--text);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--accent) 7%, white);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, white);
+    border-top: 5px solid var(--accent);
+    border-radius: 6px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.app-card:hover {
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.app-card span {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+    font-size: 26px;
+    background: color-mix(in srgb, var(--accent) 22%, white);
+    border-radius: 6px;
+}
+
+.app-card strong {
+    font-size: 17px;
+    color: color-mix(in srgb, var(--accent) 55%, var(--blue-900));
+}
+
+.app-card small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.app-card[href*="Bingo"]       { --accent: var(--app-bingo); }
+.app-card[href*="Kviz"]        { --accent: var(--app-kviz); }
+.app-card[href*="whiteboard"]  { --accent: var(--app-whiteboard); }
+.app-card[href*="visionboard"] { --accent: var(--app-visionboard); }
+.app-card[href*="kanban"]      { --accent: var(--app-kanban); }
+.app-card[href*="akvarijum"]   { --accent: var(--app-akvarijum); }
+
+#sfzIntro:has(.back-link) {
+    margin: -8px 0 0;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+#appFrame {
+    display: block;
+    width: calc(100% + 48px);
+    height: 900px;
+    margin: 8px -24px 0;
+    border: 0;
+    background: #fff;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    padding: 22px var(--gutter);
+    background: var(--blue-900);
+    border-top: 3px solid var(--gold);
+    color: var(--blue-300);
+    text-align: center;
+    font-size: 14px;
 }
 
 
-@media screen and (max-width: 900px) {
-    .kontakt-container {
+@media (max-width: 900px) {
+    .kontakt-container,
+    .feature-grid,
+    .app-grid {
         grid-template-columns: 1fr 1fr;
     }
-}
 
-@media screen and (max-width: 600px) {
-    .kontakt-container {
+    .kontakt-forma {
+        grid-column: 1 / -1;
+    }
+
+    .login-layout {
         grid-template-columns: 1fr;
+    }
+
+    .login-photo {
+        max-width: 520px;
+    }
+
+
+    .menu-icon {
+        display: block;
+        margin: 0;
+        padding: 14px 0;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    nav > ul {
+        display: none;
+        flex-direction: column;
+        padding-bottom: 10px;
+    }
+
+    .menu-toggle:checked ~ ul {
+        display: flex;
+    }
+
+    nav .submenu {
+        display: block;
+        position: static;
+        padding: 0 0 0 16px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    nav .submenu a,
+    nav .submenu a:visited {
+        color: var(--blue-200);
+    }
+
+    nav .submenu a:hover {
+        background: var(--blue-700);
+        color: #fff;
     }
 }
 
-nav ul li {
-    position: relative;
+
+@media (max-width: 640px) {
+    article,
+    article.wide {
+        width: calc(100% - 20px);
+        margin: 14px auto;
+        padding: 24px 18px 30px;
+    }
+
+    .hero {
+        margin: -24px -18px 24px;
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    header .logo img {
+        max-height: 48px;
+    }
+
+    .social {
+        gap: 6px;
+    }
+
+    .social-link {
+        width: 32px;
+        height: 32px;
+    }
+
+    article img {
+        float: none;
+        display: block;
+        max-width: 100%;
+        margin: 0 0 18px;
+    }
+
+    .kontakt-container,
+    .feature-grid,
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule thead {
+        display: none;
+    }
+
+    .schedule,
+    .schedule tbody,
+    .schedule tr,
+    .schedule td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-wrap {
+        border: 0;
+    }
+
+    .schedule tr {
+        margin-bottom: 12px;
+        border: 1px solid var(--blue-200);
+        border-left: 4px solid var(--blue-600);
+    }
+
+    .schedule td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 12px;
+        text-align: right;
+        background: #fff !important;
+    }
+
+    .schedule td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+        text-align: left;
+        color: var(--muted);
+    }
 }
 
-nav ul li .submenu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 200px;
-    padding: 0;
-    margin: 0;
-    background-color: #c30f10;
-    z-index: 1000;
-}
+@media (max-width: 420px) {
+    header {
+        justify-content: center;
+    }
 
-nav ul li:hover .submenu {
-    display: block;
-}
+    header .logo {
+        padding: 12px 20px 8px;
+    }
 
-nav ul li .submenu li {
-    display: block;
-    width: 100%;
-}
-
-nav ul li .submenu li a {
-    display: block;
-    padding: 10px 15px;
-    white-space: nowrap;
-    color: white;
-}
-
-nav ul li .submenu li a:hover {
-    background-color: #a00c0d;
+    .social {
+        padding: 0 20px 10px;
+    }
 }
