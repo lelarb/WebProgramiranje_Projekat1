@@ -1,107 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="bs">
     <head>
         <meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Kursevi IPI</title>
 		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
         <link rel="icon" href="favicon.ico" />
     </head>
     <body>
         <header>
-			<a href="index.html">
-				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
-			</a>
-			<nav>
-				<ul>
-					<li><a href="index.html">O kursevima</a></li>
-					<li><a href="popis.html">Popis kurseva</a></li>
-					<li><a href="raspored.html">Raspored kurseva</a></li>
-					<li class="dropdown">
-   
-						<a href="StudentFunZone.html">Student Fun Zone</a>
-    
-						<ul class="submenu">       
-							<li><a href="Bingo/index.html">Bingo</a></li>   
-							<li><a href="Kviz/kviz_index.html">Kviz</a></li>
-							<li><a href="whiteboard/index.html">Whiteboard</a></li>        
-							<li><a href="visionboard/index.html">Visionboard</a></li>        
-							<li><a href="kanban/index1.html">Kanban</a></li>    
-						</ul>
-					</li>
-					<li><a href="kontakt.html">Kontakt</a></li>
+	<a href="pocetna.html" class="logo">
+		<img src="slike/logo-ipi.png" alt="IPI Akademija">
+	</a>
+
+	<div class="social">
+		<a href="https://www.instagram.com/ipi_akademija/?hl=hr" class="social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+		</a>
+		<a href="https://www.facebook.com/ipiakademija/" class="social-link" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+		</a>
+		<a href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQEtZBWzraLgEgAAAaJ8Q6o4PcZYDw4PdFLFmjvOIZFfHy1TYUp3_6w3VXfnwRNlg5goWIfkH0WmbNtyHJLQkZGKgfHTw4X_KTX2VqaUvGl71xTvSpQArbsIFmJpCc8rwZXBdhQ=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fipiakademija%2F" class="social-link" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9h3.2v10.5H4.5zM6.1 3.8a1.85 1.85 0 110 3.7 1.85 1.85 0 010-3.7zM9.8 9h3.1v1.4c.5-.8 1.6-1.7 3.3-1.7 3.4 0 4 2.2 4 5.1v5.7H17v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.1H9.8z"/></svg>
+		</a>
+		<a href="https://www.youtube.com/channel/UCK0FwOGEVWpRoYuXt038edw" class="social-link" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8zM10 15V9l5.2 3z"/></svg>
+		</a>
+	</div>
+	<nav>
+		<input type="checkbox" id="menu-toggle" class="menu-toggle">
+		<label for="menu-toggle" class="menu-icon">☰ Meni</label>
+		<ul>
+			<li><a href="pocetna.html">Početna</a></li>
+			<li><a href="index.html">O kursevima</a></li>
+			<li><a href="popis.html">Popis kurseva</a></li>
+			<li><a href="raspored.html" class="active">Raspored kurseva</a></li>
+			<li class="dropdown">
+				<a href="StudentFunZone.html">Student Fun Zone</a>
+				<ul class="submenu">
+					<li><a href="StudentFunZone.html?app=Bingo/index.html">Bingo</a></li>
+					<li><a href="StudentFunZone.html?app=Kviz/kviz_index.html">Kviz</a></li>
+					<li><a href="StudentFunZone.html?app=whiteboard/index.html">Whiteboard</a></li>
+					<li><a href="StudentFunZone.html?app=visionboard/index.html">Visionboard</a></li>
+					<li><a href="StudentFunZone.html?app=kanban/index1.html">Kanban</a></li>
+					<li><a href="StudentFunZone.html?app=akvarijum/index.html">Akvarijum</a></li>
 				</ul>
-			</nav>
-		</header>
-        <article>
+			</li>
+			<li><a href="prijava.html">Prijava</a></li>
+			<li><a href="kontakt.html">Kontakt</a></li>
+		</ul>
+	</nav>
+</header>
+        <article class="wide">
 			<h2>Raspored kurseva</h2>
-			<p>Objavljen je raspored kurseva za juni.</p>
-			<img src="slike/tecajevi2.jpg" alt="Tečajevi Srca">
-			<table border="1">
-				<tr>
+			<p class="lead">Objavljen je raspored kurseva za juni. U tabeli ispod nalaze se termini, trajanje i učionice za svaki kurs.</p>
+			<div class="table-wrap">
+			<table class="schedule">
+				<thead><tr>
 					<th>Kurs</th>
 					<th>Šifra</th>
 					<th>Početak</th>
 					<th>Sat</th>
 					<th>Trajanje</th>
 					<th>Učionica</th>
+				</tr></thead>
+				<tbody>
+				<tr>
+					<td data-label="Kurs">Uporaba baza podataka (Access)</td>
+					<td data-label="Šifra"><span class="code">E504</span></td>
+					<td data-label="Početak">Ponedjeljak, 15.09.2014.</td>
+					<td data-label="Sat">09:00</td>
+					<td data-label="Trajanje">4 x 4</td>
+					<td data-label="Učionica">Srce-A</td>
 				</tr>
 				<tr>
-					<td>Uporaba baza podataka (Access)</td>
-					<td>E504</td>
-					<td>Ponedjeljak, 15.09.2014.</td>
-					<td>09:00</td>
-					<td>4 x 4</td>
-					<td>Srce-A</td>
+					<td data-label="Kurs">Obrada teksta (Word)</td>
+					<td data-label="Šifra"><span class="code">E304</span></td>
+					<td data-label="Početak">Ponedjeljak, 15.09.2014.</td>
+					<td data-label="Sat">17:30</td>
+					<td data-label="Trajanje">4 x 4</td>
+					<td data-label="Učionica">Srce-B</td>
 				</tr>
 				<tr>
-					<td>Obrada teksta (Word)</td>
-					<td>E304</td>
-					<td>Ponedjeljak, 15.09.2014.</td>
-					<td>17:30</td>
-					<td>4 x 4</td>
-					<td>Srce-B</td>
+					<td data-label="Kurs">Wordionica ili kako oblikovati seminarski rad</td>
+					<td data-label="Šifra"><span class="code">R100</span></td>
+					<td data-label="Početak">Četvrtak, 18.09.2014.</td>
+					<td data-label="Sat">09:00</td>
+					<td data-label="Trajanje">1 x 5</td>
+					<td data-label="Učionica">Srce-E1</td>
 				</tr>
 				<tr>
-					<td>Wordionica ili kako oblikovati seminarski rad</td>
-					<td>R100</td>
-					<td>Četvrtak, 18.09.2014.</td>
-					<td>09:00</td>
-					<td>1 x 5</td>
-					<td>Srce-E1</td>
+					<td data-label="Kurs">Prezentacije (PowerPoint)</td>
+					<td data-label="Šifra"><span class="code">E604</span></td>
+					<td data-label="Početak">Subota, 20.09.2014.</td>
+					<td data-label="Sat">09:00</td>
+					<td data-label="Trajanje">2 x 6</td>
+					<td data-label="Učionica">Srce-B</td>
 				</tr>
 				<tr>
-					<td>Prezentacije (PowerPoint)</td>
-					<td>E604</td>
-					<td>Subota, 20.09.2014.</td>
-					<td>09:00</td>
-					<td>2 x 6</td>
-					<td>Srce-B</td>
+					<td data-label="Kurs">Proračunske tablice - napredna razina (Excel)</td>
+					<td data-label="Šifra"><span class="code">E414</span></td>
+					<td data-label="Početak">Subota, 20.09.2014.</td>
+					<td data-label="Sat">09:00</td>
+					<td data-label="Trajanje">2 x 8</td>
+					<td data-label="Učionica">Srce-B</td>
 				</tr>
 				<tr>
-					<td>Proračunske tablice - napredna razina (Excel)</td>
-					<td>E414</td>
-					<td>Subota, 20.09.2014.</td>
-					<td>09:00</td>
-					<td>2 x 8</td>
-					<td>Srce-B</td>
+					<td data-label="Kurs">Baze podataka - napredna razina (Access)</td>
+					<td data-label="Šifra"><span class="code">E514</span></td>
+					<td data-label="Početak">Ponedjeljak, 29.09.2014.</td>
+					<td data-label="Sat">09:00</td>
+					<td data-label="Trajanje">4 x 4</td>
+					<td data-label="Učionica">Srce-A</td>
 				</tr>
 				<tr>
-					<td>Baze podataka - napredna razina (Access)</td>
-					<td>E514</td>
-					<td>Ponedjeljak, 29.09.2014.</td>
-					<td>09:00</td>
-					<td>4 x 4</td>
-					<td>Srce-A</td>
+					<td data-label="Kurs">Exceliranje ili kako izraditi tablice, grafikone i formule</td>
+					<td data-label="Šifra"><span class="code">R200</span></td>
+					<td data-label="Početak">Utorak, 30.09.2014.</td>
+					<td data-label="Sat">09:00</td>
+					<td data-label="Trajanje">1 x 5</td>
+					<td data-label="Učionica">Srce-E1</td>
 				</tr>
-				<tr>
-					<td>Exceliranje ili kako izraditi tablice, grafikone i formule</td>
-					<td>R200</td>
-					<td>Utorak, 30.09.2014.</td>
-					<td>09:00</td>
-					<td>1 x 5</td>
-					<td>Srce-E1</td>
-				</tr>
+			</tbody>
 			</table>
+			</div>
         </article>
         <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
     </body>
