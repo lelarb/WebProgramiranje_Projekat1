@@ -1,0 +1,341 @@
+/* =========================================================
+   Zajednički stil za aplikacije u Student Fun Zone
+   (Bingo, Kviz, Whiteboard, Visionboard, Kanban, Akvarijum)
+
+   Sve aplikacije dijele paletu, font, dugmad i pop-up prozore
+   glavne stranice. Svaka aplikacija ima svoju boju (--accent)
+   koja se postavlja klasom na <body>.
+   ========================================================= */
+
+:root {
+    --blue-50:  #F4F8FB;
+    --blue-100: #E3ECF4;
+    --blue-200: #C8DAE8;
+    --blue-300: #A2C0DA;
+    --blue-400: #7EA8CA;
+    --blue-500: #4682B4;
+    --blue-600: #386890;
+    --blue-700: #2A4E6C;
+    --blue-800: #1C3448;
+    --blue-900: #0E1A24;
+
+    --text: #1C3448;
+    --muted: #5B7189;
+    --danger: #B94A55;
+
+    /* Boja aplikacije u 4 nijanse (postavlja se klasom na <body>):
+       --accent-soft  pastelna pozadina sekcija
+       --accent-light nježna boja dugmadi i istaknutih polja
+       --accent       glavna boja (okviri, linije, ikone)
+       --accent-dark  tamna nijansa za tekst na pastelnoj pozadini */
+    --accent-soft: #E9F1F9;
+    --accent-light: #C9DCEF;
+    --accent: #5F95C8;
+    --accent-dark: #24507A;
+
+    --radius: 4px;
+    --radius-sm: 3px;
+    --shadow: 0 8px 24px rgba(28, 52, 72, .08);
+}
+
+/* Boja svake aplikacije – nježni, međusobno usklađeni tonovi */
+.app-bingo       { --accent-soft: #FDF1E7; --accent-light: #F8D3B5; --accent: #E8955A; --accent-dark: #8A4A1C; }
+.app-kviz        { --accent-soft: #F3EFFA; --accent-light: #DCD0F0; --accent: #9B7FCB; --accent-dark: #523A80; }
+.app-whiteboard  { --accent-soft: #EAF2FA; --accent-light: #C9DCEF; --accent: #5F95C8; --accent-dark: #24507A; }
+.app-visionboard { --accent-soft: #F7F0E8; --accent-light: #E8D5BF; --accent: #B88A5E; --accent-dark: #6A4626; }
+.app-kanban      { --accent-soft: #EAF6F1; --accent-light: #C5E6D8; --accent: #5FAF94; --accent-dark: #22604C; }
+.app-akvarijum   { --accent-soft: #E8F6F9; --accent-light: #C2E7EF; --accent: #3FA9C1; --accent-dark: #145868; }
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body.app {
+    margin: 0;
+    background: #fff;
+}
+
+body.app {
+    padding: 22px 24px 28px;
+    font-family: "Segoe UI", system-ui, -apple-system, Verdana, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+}
+
+/* ---------- Zaglavlje aplikacije ---------- */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius-sm);
+}
+
+.app-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--accent-light);
+    font-size: 28px;
+}
+
+.app-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    opacity: .8;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--accent-dark);
+}
+
+.app-header p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------- Traka s alatima ---------- */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid var(--accent-light);
+    border-radius: var(--radius-sm);
+}
+
+.toolbar .spacer {
+    flex: 1;
+}
+
+.toolbar .divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--accent-light);
+    margin: 0 4px;
+}
+
+.toolbar label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.toolbar input[type=color] {
+    width: 38px;
+    height: 34px;
+    padding: 2px;
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    cursor: pointer;
+}
+
+.toolbar input[type=range] {
+    accent-color: var(--accent);
+}
+
+/* ---------- Dugmad ---------- */
+
+button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--accent-light));
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s, transform .1s;
+}
+
+button:hover {
+    background: color-mix(in srgb, var(--accent-light) 65%, var(--accent));
+    border-color: var(--accent);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--accent-dark);
+    border-color: var(--accent-light);
+}
+
+.btn-secondary:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.btn-secondary.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.btn-danger {
+    background: #fff;
+    color: var(--danger);
+    border-color: #EBC9CD;
+}
+
+.btn-danger:hover {
+    background: #FBEFF0;
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-danger.solid {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+}
+
+.btn-danger.solid:hover {
+    background: #9C3B45;
+}
+
+/* ---------- Pop-up prozori (mail, dodaj zadatak, potvrda) ---------- */
+
+.modal,
+.email-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(14, 26, 36, .55);
+    backdrop-filter: blur(2px);
+}
+
+.modal.open,
+.email-modal.open {
+    display: flex;
+}
+
+.modal-content,
+.email-modal-content {
+    width: min(400px, 100%);
+    padding: 26px;
+    background: #fff;
+    border-radius: var(--radius);
+    border-top: 5px solid var(--accent);
+    box-shadow: 0 20px 50px rgba(14, 26, 36, .3);
+    text-align: left;
+    animation: modal-in .18s ease-out;
+}
+
+@keyframes modal-in {
+    from { transform: translateY(10px); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+.modal-content h2,
+.modal-content h3,
+.email-modal-content h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--blue-800);
+}
+
+.modal-content p,
+.modal-content small,
+.email-modal-content p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.modal-content label,
+.email-modal-content label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-800);
+}
+
+.modal-content input,
+.email-modal-content input {
+    width: 100%;
+    margin: 0;
+    padding: 11px 13px;
+    font: inherit;
+    color: var(--text);
+    border: 1px solid var(--blue-300);
+    border-radius: 2px;
+}
+
+.modal-content input:focus,
+.email-modal-content input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.modal-buttons,
+.email-buttons,
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* ---------- Ostalo ---------- */
+
+[hidden] {
+    display: none !important;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius);
+}
+
+@media (max-width: 600px) {
+    body.app {
+        padding: 14px;
+    }
+
+    .app-header h1 {
+        font-size: 21px;
+    }
+
+    .app-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+    }
+}
