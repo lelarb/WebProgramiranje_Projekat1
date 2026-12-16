@@ -11,17 +11,37 @@
     --col: var(--blue-300);
     display: flex;
     flex-direction: column;
-    background: color-mix(in srgb, var(--col) 9%, white);
-    border: 1px solid color-mix(in srgb, var(--col) 35%, white);
+    background: var(--col-bg);
+    border: 1px solid var(--col-border);
     border-top: 5px solid var(--col);
     border-radius: var(--radius);
     padding: 14px;
     min-height: 420px;
 }
 
-.col-todo     { --col: #7EA8CA; }
-.col-progress { --col: #E3B55B; }
-.col-done     { --col: var(--accent); }
+.col-todo {
+    --col: #7EA8CA;
+    --col-bg: #F3F7FA;
+    --col-border: #D2E1EC;
+    --col-over: rgba(126, 168, 202, 0.12);
+    --col-dash: #B2CBDF;
+}
+
+.col-progress {
+    --col: #E3B55B;
+    --col-bg: #FCF8F0;
+    --col-border: #F5E5C6;
+    --col-over: rgba(227, 181, 91, 0.12);
+    --col-dash: #EED39D;
+}
+
+.col-done {
+    --col: var(--accent);
+    --col-bg: #F1F8F5;
+    --col-border: #C7E3DA;
+    --col-over: rgba(95, 175, 148, 0.12);
+    --col-dash: #9FCFBF;
+}
 
 .column h2 {
     display: flex;
@@ -51,8 +71,8 @@
 }
 
 .taskList.drag-over {
-    background: color-mix(in srgb, var(--col) 12%, transparent);
-    outline: 2px dashed color-mix(in srgb, var(--col) 60%, white);
+    background: var(--col-over);
+    outline: 2px dashed var(--col-dash);
     outline-offset: 2px;
 }
 
