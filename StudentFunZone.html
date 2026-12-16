@@ -39,12 +39,12 @@
 			<li class="dropdown">
 				<a href="StudentFunZone.html" class="active">Student Fun Zone</a>
 				<ul class="submenu">
-					<li><a href="StudentFunZone.html?app=Bingo/index.html">Bingo</a></li>
+					<li><a href="StudentFunZone.html?app=Bingo/bingo.html">Bingo</a></li>
 					<li><a href="StudentFunZone.html?app=Kviz/kviz_index.html">Kviz</a></li>
-					<li><a href="StudentFunZone.html?app=whiteboard/index.html">Whiteboard</a></li>
-					<li><a href="StudentFunZone.html?app=visionboard/index.html">Visionboard</a></li>
+					<li><a href="StudentFunZone.html?app=whiteboard/whiteboard.html">Whiteboard</a></li>
+					<li><a href="StudentFunZone.html?app=visionboard/visionboard.html">Visionboard</a></li>
 					<li><a href="StudentFunZone.html?app=kanban/index1.html">Kanban</a></li>
-					<li><a href="StudentFunZone.html?app=akvarijum/index.html">Akvarijum</a></li>
+					<li><a href="StudentFunZone.html?app=akvarijum/akvarijum.html">Akvarijum</a></li>
 				</ul>
 			</li>
 			<li><a href="prijava.html">Prijava</a></li>
@@ -58,12 +58,12 @@
 			<p id="sfzIntro">Dobrodošli u Student Fun Zone! Odaberite jednu od aplikacija.</p>
 
 			<div class="app-grid" id="appGrid">
-				<a class="app-card" href="StudentFunZone.html?app=Bingo/index.html"><span>🎲</span><strong>Bingo</strong><small>Upoznaj kolege kroz igru</small></a>
+				<a class="app-card" href="StudentFunZone.html?app=Bingo/bingo.html"><span>🎲</span><strong>Bingo</strong><small>Upoznaj kolege kroz igru</small></a>
 				<a class="app-card" href="StudentFunZone.html?app=Kviz/kviz_index.html"><span>❓</span><strong>Kviz</strong><small>Provjeri znanje HTML-a</small></a>
-				<a class="app-card" href="StudentFunZone.html?app=whiteboard/index.html"><span>🖊️</span><strong>Whiteboard</strong><small>Crtaj i snimi svoj crtež</small></a>
-				<a class="app-card" href="StudentFunZone.html?app=visionboard/index.html"><span>📌</span><strong>Visionboard</strong><small>Bilješke, slike i citati</small></a>
+				<a class="app-card" href="StudentFunZone.html?app=whiteboard/whiteboard.html"><span>🖊️</span><strong>Whiteboard</strong><small>Crtaj i snimi svoj crtež</small></a>
+				<a class="app-card" href="StudentFunZone.html?app=visionboard/visionboard.html"><span>📌</span><strong>Visionboard</strong><small>Bilješke, slike i citati</small></a>
 				<a class="app-card" href="StudentFunZone.html?app=kanban/index1.html"><span>🗂️</span><strong>Kanban</strong><small>Organizuj svoje zadatke</small></a>
-				<a class="app-card" href="StudentFunZone.html?app=akvarijum/index.html"><span>🐠</span><strong>Akvarijum</strong><small>Napravi podvodni svijet</small></a>
+				<a class="app-card" href="StudentFunZone.html?app=akvarijum/akvarijum.html"><span>🐠</span><strong>Akvarijum</strong><small>Napravi podvodni svijet</small></a>
 			</div>
 
 			<iframe id="appFrame" title="Student Fun Zone aplikacija" src="about:blank" hidden></iframe>
@@ -73,12 +73,12 @@
 
 		<script>
 			const apps = {
-				"Bingo/index.html":       { name: "Bingo",       height: 900 },
+				"Bingo/bingo.html":       { name: "Bingo",       height: 900 },
 				"Kviz/kviz_index.html":   { name: "Kviz",        height: 900 },
-				"whiteboard/index.html":  { name: "Whiteboard",  height: 820 },
-				"visionboard/index.html": { name: "Visionboard", height: 860 },
+				"whiteboard/whiteboard.html":  { name: "Whiteboard",  height: 820 },
+				"visionboard/visionboard.html": { name: "Visionboard", height: 860 },
 				"kanban/index1.html":     { name: "Kanban",      height: 900 },
-				"akvarijum/index.html":   { name: "Akvarijum",   height: 1360 }
+				"akvarijum/akvarijum.html":   { name: "Akvarijum",   height: 1360 }
 			};
 
 			const selectedApp = new URLSearchParams(window.location.search).get("app");
