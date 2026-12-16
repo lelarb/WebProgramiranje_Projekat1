@@ -1,45 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vision Board</title>
+  <link rel="stylesheet" href="../css/apps.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <h1>Student Fun Zone - Vision Board</h1>
+<body class="app app-visionboard">
+
+  <header class="app-header">
+    <span class="app-icon">📌</span>
+    <div>
+      <span class="app-eyebrow">Student Fun Zone</span>
+      <h1>Vision Board</h1>
+      <p>Zakači bilješke, slike i citate koji te motivišu. Elemente prevlači mišem.</p>
+    </div>
+  </header>
 
   <div class="toolbar">
-    <button id="addNoteBtn">+ Post It</button>
-    <button id="addImageBtn">+ Slika</button>
-    <button id="addQuoteBtn">+ Citat</button>
-    <button id="saveBtn">Snimi</button>
-    <button id="pdfBtn">Snimi kao PDF</button>
-    <button id="clearBtn">Očisti ploču</button>
-    <button id="emailBtn">Pošalji mailom</button>
+    <button id="addNoteBtn" type="button">+ Post It</button>
+    <button id="addImageBtn" type="button">+ Slika</button>
+    <button id="addQuoteBtn" type="button">+ Citat</button>
+    <span class="divider"></span>
+    <button id="clearBtn" class="btn-danger" type="button">Očisti ploču</button>
+    <span class="spacer"></span>
+    <button id="saveBtn" class="btn-secondary" type="button">💾 Snimi</button>
+    <button id="pdfBtn" class="btn-secondary" type="button">Snimi kao PDF</button>
+    <button id="emailBtn" class="btn-secondary" type="button">✉ Pošalji mailom</button>
   </div>
 
-  <div id="board"></div>
+  <div class="board-frame">
+    <div id="board"></div>
+  </div>
 
-   <div id="emailModal" class="email-modal">
+  <div id="emailModal" class="email-modal">
     <div class="email-modal-content">
-      
-      <h3>Pošalji Visual board mailom</h3>
-
-        <label for="recipientEmail">E-mail primaoca:</label>
-        <input type="email" id="recipientEmail" placeholder="Unesite e-mail adresu" required>
-
+      <h3>Pošalji Vision Board mailom</h3>
+      <p>Unesi e-mail adresu primaoca.</p>
+      <label for="recipientEmail">E-mail primaoca</label>
+      <input type="email" id="recipientEmail" placeholder="ime@primjer.com" required>
       <div class="email-buttons">
+        <button type="button" id="cancelEmailBtn" class="btn-secondary">Poništi</button>
         <button type="button" id="sendEmailBtn">Pošalji</button>
-        <button type="button" id="cancelEmailBtn">Poništi</button>
       </div>
     </div>
   </div>
-
-
-  <footer>
-    <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
-  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>

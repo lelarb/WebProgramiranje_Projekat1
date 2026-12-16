@@ -33,6 +33,8 @@ function makeDraggable(el) {
   const delBtn = document.createElement("button");
   delBtn.textContent = "📌";
   delBtn.className = "delete-btn";
+  delBtn.title = "Ukloni";
+  delBtn.contentEditable = "false";
   el.appendChild(delBtn);
 
   // Brisanje elementa na click
@@ -121,7 +123,7 @@ function saveBoard() {
     items.push(data);
   });
   localStorage.setItem("visionBoardItems", JSON.stringify(items));
-  alert("Board saved!");
+  alert("Vision Board je sačuvan!");
 }
 
 // ======= Ucitaj Visual Board =======
@@ -135,6 +137,8 @@ function loadBoard() {
     div.style.left = item.left;
     div.style.top = item.top;
     div.innerHTML = item.html;
+    // ukloni staru pribadaču iz snimljenog HTML-a (makeDraggable dodaje novu)
+    div.querySelectorAll(".delete-btn").forEach(btn => btn.remove());
     if (item.type !== "image") div.contentEditable = "true";
     makeDraggable(div);
     board.appendChild(div);
@@ -144,7 +148,7 @@ loadBoard();
 
 // ======= Ocisti Visual Board =======
 clearBtn.addEventListener("click", () => {
-  if (confirm("Clear the board?")) {
+  if (confirm("Želite li očistiti cijelu ploču?")) {
     board.innerHTML = "";
     localStorage.removeItem("visionBoardItems");
   }

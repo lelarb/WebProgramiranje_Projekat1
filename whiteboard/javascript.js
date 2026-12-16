@@ -8,6 +8,13 @@ const clearBtn = document.getElementById("clearBtn");
 const saveBtn = document.getElementById("saveBtn");
 const eraserBtn = document.getElementById("eraserBtn");
 
+// ====== Bijela pozadina (da PNG/PDF ne budu providni) ======
+function fillWhite() {
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+fillWhite();
+
 // ====== Pocetne postavke ======
 let drawing = false;
 let currentColor = colorPicker.value;
@@ -33,14 +40,15 @@ function draw(e) {
   const scaleX = canvas.width / rect.width;
   const scaleY = canvas.height / rect.height;
 
-  const clientX = e.clientX || e.touches?.[0]?.clientX;
-  const clientY = e.clientY || e.touches?.[0]?.clientY;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
 
   const x = (clientX - rect.left) * scaleX;
   const y = (clientY - rect.top) * scaleY;
 
-  ctx.lineWidth = brushSize.value;
+  ctx.lineWidth = isErasing ? brushSize.value * 3 : brushSize.value;
   ctx.lineCap = "round";
+  ctx.lineJoin = "round";
   ctx.strokeStyle = isErasing ? "#FFFFFF" : currentColor;
 
   ctx.lineTo(x, y);
@@ -53,6 +61,7 @@ function draw(e) {
 canvas.addEventListener("mousedown", startDraw);
 canvas.addEventListener("mouseup", endDraw);
 canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseleave", endDraw);
 
 // ====== Touch Events (mobile/tablet) ======
 canvas.addEventListener("touchstart", startDraw);
@@ -63,18 +72,39 @@ canvas.addEventListener("touchmove", (e) => {
 canvas.addEventListener("touchend", endDraw);
 
 // ====== Toolbar Logic ======
-colorPicker.addEventListener("input", () => {
-  currentColor = colorPicker.value;
-  isErasing = false;
+function setColor(color) {
+  currentColor = color;
+  colorPicker.value = color;
+  setErasing(false);
+  document.querySelectorAll(".swatch").forEach(s => {
+    s.classList.toggle("is-active", s.dataset.color.toLowerCase() === color.toLowerCase());
+  });
+}
+
+function setErasing(on) {
+  isErasing = on;
+  eraserBtn.textContent = isErasing ? "✏️ Olovka" : "🧽 Gumica";
+  eraserBtn.classList.toggle("is-active", isErasing);
+  document.body.classList.toggle("erasing", isErasing);
+}
+
+colorPicker.addEventListener("input", () => setColor(colorPicker.value));
+
+document.querySelectorAll(".swatch").forEach(s => {
+  s.addEventListener("click", () => setColor(s.dataset.color));
 });
 
-eraserBtn.addEventListener("click", () => {
-  isErasing = !isErasing;
-  eraserBtn.textContent = isErasing ? "Piši" : "Briši";
+brushSize.addEventListener("input", () => {
+  document.getElementById("brushValue").textContent = brushSize.value + " px";
 });
+
+eraserBtn.addEventListener("click", () => setErasing(!isErasing));
+
+setColor(colorPicker.value);
 
 clearBtn.addEventListener("click", () => {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  fillWhite();
 });
 
 

@@ -23,6 +23,15 @@ function saveTasks() {
     });
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    updateCounts();
+}
+
+// Broj zadataka u zaglavlju svake kolone
+function updateCounts() {
+    document.querySelectorAll(".column").forEach(column => {
+        column.querySelector(".count").textContent =
+            column.querySelectorAll(".task").length;
+    });
 }
 
 
@@ -61,6 +70,7 @@ function createTask(text, date = new Date().toLocaleDateString("bs-BA")) {
 
     task.addEventListener("dragend", () => {
         task.classList.remove("dragging");
+        document.querySelectorAll(".drag-over").forEach(l => l.classList.remove("drag-over"));
         saveTasks();
     });
 
@@ -69,7 +79,7 @@ function createTask(text, date = new Date().toLocaleDateString("bs-BA")) {
 
 
 document.getElementById("addTaskBtn").addEventListener("click", () => {
-    modal.style.display = "block";
+    modal.style.display = "flex";
     taskInput.value = "";
     taskInput.focus();
 });
@@ -91,6 +101,10 @@ document.getElementById("modalAdd").addEventListener("click", () => {
     saveTasks();
 });
 
+taskInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("modalAdd").click();
+});
+
 document.getElementById("modalCancel").addEventListener("click", () => {
     modal.style.display = "none";
 });
@@ -107,7 +121,13 @@ document.querySelectorAll(".taskList").forEach(list => {
         }
     });
 
+    list.addEventListener("dragenter", () => list.classList.add("drag-over"));
+    list.addEventListener("dragleave", e => {
+        if (!list.contains(e.relatedTarget)) list.classList.remove("drag-over");
+    });
+
     list.addEventListener("drop", () => {
+        list.classList.remove("drag-over");
         saveTasks();
     });
 });
@@ -132,10 +152,11 @@ function loadTasks() {
 }
 
 loadTasks();
+updateCounts();
 
 
 document.getElementById("clearBoardBtn").addEventListener("click", () => {
-    clearModal.style.display = "block";
+    clearModal.style.display = "flex";
 });
 
 document.getElementById("clearYes").addEventListener("click", () => {
@@ -144,6 +165,7 @@ document.getElementById("clearYes").addEventListener("click", () => {
     });
 
     localStorage.removeItem(STORAGE_KEY);
+    updateCounts();
     clearModal.style.display = "none";
 });
 
@@ -156,7 +178,7 @@ document.getElementById("saveBoardBtn").addEventListener("click", async () => {
     try {
         const canvas = await html2canvas(board, {
             scale: 2,
-            backgroundColor: "#f2f2f2"
+            backgroundColor: "#ffffff"
         });
 
         const link = document.createElement("a");
@@ -175,7 +197,7 @@ document.getElementById("pdfBtn").addEventListener("click", async () => {
     try {
         const canvas = await html2canvas(board, {
             scale: 2,
-            backgroundColor: "#f2f2f2"
+            backgroundColor: "#ffffff"
         });
 
         const { jsPDF } = window.jspdf;
